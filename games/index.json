@@ -1,0 +1,11 @@
+{
+  "games": [
+    {
+      "id": "sushi-clicker",
+      "concept": "寿司ネタをクリックして集めるクリッカーゲーム。マグロ・サーモン・いくらなど種類があって、高級ネタほど点数が高い",
+      "url": "https://ryuu321.github.io/ai-holdings/games/sushi-clicker/",
+      "created_at": "2026-05-08T06:26:19.565444+00:00",
+      "updated_at": "2026-05-08T06:26:19.565453+00:00"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>寿司ネタクリッカー</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #f0f0f0; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+<script>
+
+var config = {
+  type: Phaser.AUTO,
+  width: 480,
+  height: 640,
+  scene: {
+    preload: preload,
+    create: create,
+    update: update
+  }
+};
+
+var game = new Phaser.Game(config);
+
+var score = 0;
+var maguroCount = 0;
+var salmonCount = 0;
+var ikuraCount = 0;
+
+function preload() {}
+
+function create() {
+  this.add.text(10, 10, 'スコア: 0', { fontSize: '24px', fill: '#000' });
+  this.maguro = this.add.rectangle(100, 100, 50, 50, 0xff0000);
+  this.salmon = this.add.rectangle(200, 100, 50, 50, 0xffa500);
+  this.ikura = this.add.rectangle(300, 100, 50, 50, 0x00ff00);
+  this.add.text(100, 60, 'マグロ', { fontSize: '18px', fill: '#000' });
+  this.add.text(200, 60, 'サーモン', { fontSize: '18px', fill: '#000' });
+  this.add.text(300, 60, 'いくら', { fontSize: '18px', fill: '#000' });
+
+  this.maguro.setInteractive();
+  this.salmon.setInteractive();
+  this.ikura.setInteractive();
+
+  this.maguro.on('pointerdown', function() {
+    score += 10;
+    maguroCount++;
+    this.scene.add.text(10, 10, 'スコア: ' + score, { fontSize: '24px', fill: '#000' });
+  }, this);
+
+  this.salmon.on('pointerdown', function() {
+    score += 20;
+    salmonCount++;
+    this.scene.add.text(10, 10, 'スコア: ' + score, { fontSize: '24px', fill: '#000' });
+  }, this);
+
+  this.ikura.on('pointerdown', function() {
+    score += 30;
+    ikuraCount++;
+    this.scene.add.text(10, 10, 'スコア: ' + score, { fontSize: '24px', fill: '#000' });
+  }, this);
+}
+
+function update() {}
+
+</script>
+</body>
+</html>
